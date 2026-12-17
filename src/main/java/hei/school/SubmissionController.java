@@ -160,6 +160,10 @@ public class SubmissionController {
         gradeNotifications.publish(new GradePublished((String) row.get("full_name"), (String) row.get("email"),
                 (String) row.get("phone"), (String) row.get("title"), grade, feedback));
 
+        // notify the student by SMS (simulated: the provider is not chosen yet)
+        System.out.println("[SMS] " + row.get("phone") + " : Votre note pour « " + title
+                + " » est disponible : " + String.valueOf(grade).replace('.', ',') + "/20.");
+
         Map<String, Object> result = new HashMap<>();
         result.put("id", id);
         result.put("rawPoints", points);
