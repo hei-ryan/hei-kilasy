@@ -83,10 +83,10 @@ public class SubmissionController {
         }
         boolean late = window.isLate(now);
 
-        jdbcTemplate.update(
-                "INSERT INTO submission (exercise_id, student_id, content, repo_url, submitted_at) VALUES (?, ?, ?, ?, ?)",
-                id, studentId, content, repoUrl, Timestamp.valueOf(now));
-        Long submissionId = jdbcTemplate.queryForObject("SELECT max(id) FROM submission", Long.class);
+        Long submissionId = jdbcTemplate.queryForObject(
+                "INSERT INTO submission (exercise_id, student_id, content, repo_url, submitted_at) "
+                        + "VALUES (?, ?, ?, ?, ?) RETURNING id",
+                Long.class, id, studentId, content, repoUrl, Timestamp.valueOf(now));
 
         Map<String, Object> result = new HashMap<>();
         result.put("id", submissionId);
