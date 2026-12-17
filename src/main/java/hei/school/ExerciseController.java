@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,11 +20,13 @@ import hei.school.application.ExerciseRepository;
 @RestController
 public class ExerciseController {
 
-    @Autowired
-    private ExerciseRepository exercises;
+    private final ExerciseRepository exercises;
+    private final JdbcTemplate jdbcTemplate;
 
-    @Autowired
-    private JdbcTemplate jdbcTemplate;
+    public ExerciseController(ExerciseRepository exercises, JdbcTemplate jdbcTemplate) {
+        this.exercises = exercises;
+        this.jdbcTemplate = jdbcTemplate;
+    }
 
     @GetMapping("/exercises")
     public List<Exercise> list() {

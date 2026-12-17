@@ -15,7 +15,6 @@ import hei.school.domain.GradeRules;
 import hei.school.domain.SubmissionWindow;
 import hei.school.infrastructure.JdbcExerciseRepository;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,14 +27,16 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class SubmissionController {
 
-    @Autowired
-    private JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate jdbcTemplate;
+    private final ExerciseRepository exerciseRepository;
+    private final GradeNotifications gradeNotifications;
 
-    @Autowired
-    private ExerciseRepository exerciseRepository;
-
-    @Autowired
-    private GradeNotifications gradeNotifications;
+    public SubmissionController(JdbcTemplate jdbcTemplate, ExerciseRepository exerciseRepository,
+                                GradeNotifications gradeNotifications) {
+        this.jdbcTemplate = jdbcTemplate;
+        this.exerciseRepository = exerciseRepository;
+        this.gradeNotifications = gradeNotifications;
+    }
 
     @PostMapping("/exercises/{id}/submissions")
     public ResponseEntity<?> submit(@PathVariable long id, @RequestBody Map<String, Object> body) {
